@@ -1,4 +1,5 @@
 #include "game_log.h"
+#include "game_mods.h"
 #include "host_performance.h"
 #include <initializer_list>
 #include <set>
@@ -406,6 +407,7 @@ void saveChangedOptions(){
     NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU1","Options changed in the menu: saved to the %s profile",profile.c_str());
 }
 #include "guest_threads.inc"
+GameMods gameMods;  // the mods folder (game_mods.h)
 #include "guest_files.inc"
 #include "guest_kernel.inc"
 #include "guest_input.inc"
@@ -740,6 +742,7 @@ std::string connectGuestRuntime(const char* executable) {
         recomp_yield_hook=checkGuestProgress;
         memory=std::make_unique<GuestMemory>();
         hostGameRoot=std::string(executable); hostGameRoot=hostGameRoot.substr(0,hostGameRoot.find_last_of('/'));
+        gameMods.scan(hostGameRoot,"NFSU1");
         g_mem_base=reinterpret_cast<ptrdiff_t>(memory->base());
         testGuestHeaps(*memory);
         NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU1","Guest heaps passed ownership, realloc preservation, zero tail, in-place failure and reuse checks");
@@ -838,6 +841,7 @@ void setGuestPointer(float x,float y,int phase){
 }
 void typeGuestText(const std::vector<uint32_t>& characters){enqueueGuestText(characters);}
 void setGuestOnlineServer(const std::string& host){std::lock_guard<MachineMutex> lock(machine);if(!memory&&!host.empty())onlineServer=host;}
+void setGuestMods(bool enabled){std::lock_guard<MachineMutex> lock(machine);if(!memory)gameMods.setEnabled(enabled);}
 void setGuestWidescreen(bool enabled){std::lock_guard<MachineMutex> lock(machine);if(!memory)guestWidescreen=enabled;}
 void setGuestLanguage(const char* language){
     std::lock_guard<MachineMutex> lock(machine);if(memory)return;
