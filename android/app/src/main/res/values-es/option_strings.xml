@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="option_resolution">Resolución interna</string>
+    <string name="option_resolution_native">Nativa · máxima calidad</string>
+    <string name="option_resolution_balanced">75% · equilibrada</string>
+    <string name="option_resolution_performance">50% · máximo rendimiento</string>
+    <string name="option_resolution_720p">1280×720 · 16:9</string>
+    <string name="option_fps">Límite de FPS</string>
+    <string name="option_fps_30">30 FPS · ahorra batería</string>
+    <string name="option_fps_60">60 FPS</string>
+    <string name="option_fps_90">90 FPS</string>
+    <string name="option_fps_120">120 FPS</string>
+    <string name="option_fps_unlimited">Sin límite</string>
+    <string name="option_widescreen">Pantalla panorámica</string>
+    <string name="option_widescreen_on">HUD y cámara corregidos</string>
+    <string name="option_widescreen_off">Original 4:3 estirado</string>
+    <string name="option_minimap">Minimapa</string>
+    <string name="option_minimap_top">Arriba a la izquierda</string>
+    <string name="option_minimap_bottom">Abajo a la izquierda (original)</string>
+    <string name="option_latency">Sincronía CPU/GPU</string>
+    <string name="option_latency_performance">Rendimiento · CPU y GPU en paralelo</string>
+    <string name="option_latency_low">Baja latencia · menos FPS</string>
+    <string name="option_textures">Texturas comprimidas</string>
+    <string name="option_textures_auto">Automático · GPU si las soporta</string>
+    <string name="option_textures_cpu">Convertir en CPU · compatibilidad</string>
+    <string name="option_controller">Mando Bluetooth/USB</string>
+    <string name="option_controller_keys">Como teclado · RT acelera, LT frena</string>
+    <string name="option_controller_directinput">Joystick DirectInput · mapeo del juego</string>
+    <string name="option_mods">Mods (carpeta mods)</string>
+    <string name="option_mods_on">Activados · se cargan los de la carpeta mods</string>
+    <string name="option_mods_off">Desactivados · juego original</string>
+</resources>

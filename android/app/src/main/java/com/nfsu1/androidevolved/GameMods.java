@@ -1,5 +1,6 @@
 package com.nfsu1.androidevolved;
 
+import android.content.Context;
 import android.os.Environment;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,12 +34,14 @@ final class GameMods {
     }
 
     /** Creates the folder and its instructions, so players find where mods go. */
-    static void prepare() {
+    static void prepare(Context context) {
         File folder = folder();
         if (!folder.isDirectory() && !folder.mkdirs()) return;
         File readme = new File(folder, "LEEME.txt");
         if (readme.exists()) return;
-        try (FileOutputStream output = new FileOutputStream(readme)) { output.write(README.getBytes(StandardCharsets.UTF_8)); }
+        try (FileOutputStream output = new FileOutputStream(readme)) {
+            output.write(context.getString(R.string.support_mods_readme).getBytes(StandardCharsets.UTF_8));
+        }
         catch (Exception ignored) { }
     }
 
@@ -84,28 +87,20 @@ final class GameMods {
         }
     }
 
-    /** One line for reports: the mods the game loads, and the files it cannot use. */
+    /** Keep the diagnostic ZIP's text stable across locales. */
     static String describe(boolean enabled) {
-        List<String> names = names();
-        if (names.isEmpty()) return "ninguno";
-        String text = (enabled ? "" : "desactivados; ") + String.join(", ", names);
-        List<String> code = unsupported();
-        return code.isEmpty() ? text : text + "; no compatibles: " + String.join(", ", code);
+        return describe(null, enabled);
     }
 
-    private static final String README =
-            "Carpeta de mods de NFS Underground Android Evolved\n\n"
-            + "Pon cada mod en su propia carpeta dentro de esta, con la misma estructura que la carpeta del juego:\n"
-            + "  mods/MiMod/CARS/...\n  mods/MiMod/GLOBAL/...\n"
-            + "El juego lee los archivos del mod en lugar de los originales. La carpeta del juego no se modifica:\n"
-            + "para quitar un mod, borra su carpeta, o desactiva los mods en las opciones del launcher.\n\n"
-            + "- Si dos mods cambian el mismo archivo, gana el que va último por orden alfabético (usa 01_, 02_...).\n"
-            + "- Si el mod viene dentro de otra carpeta (MiMod/Need for Speed/CARS/...), también funciona.\n"
-            + "- Solo funcionan mods de archivos de datos: coches, texturas, vinilos, pistas, idiomas (.bin, .bun, .lzc...).\n"
-            + "  Los mods con .asi, .dll o un .exe modificado no funcionan: el juego es una traducción del speed.exe original.\n"
-            + "- Si el juego se cierra con un mod, desactiva los mods y prueba de nuevo antes de reportarlo.\n\n"
-            + "Mods folder. Put each mod in its own folder here, laid out like the game folder (mods/MyMod/CARS/...).\n"
-            + "The game reads the mod's files instead of the originals; the game folder is not changed. When two mods\n"
-            + "change the same file, the one whose name sorts last wins. Only data mods work: .asi, .dll and .exe\n"
-            + "files cannot run. Turn mods off in the launcher options before reporting a crash.\n";
+    /** One line for reports: the mods the game loads, and the files it cannot use. */
+    static String describe(Context context, boolean enabled) {
+        List<String> names = names();
+        if (names.isEmpty()) return context == null ? "ninguno" : context.getString(R.string.support_mods_none);
+        String text = String.join(", ", names);
+        if (!enabled) text = context == null ? "desactivados; " + text : context.getString(R.string.support_mods_disabled, text);
+        List<String> code = unsupported();
+        if (code.isEmpty()) return text;
+        String files = String.join(", ", code);
+        return context == null ? text + "; no compatibles: " + files : context.getString(R.string.support_mods_unsupported, text, files);
+    }
 }

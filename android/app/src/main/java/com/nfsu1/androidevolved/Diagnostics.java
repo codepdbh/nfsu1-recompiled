@@ -48,8 +48,9 @@ final class Diagnostics {
                 int reason = exit.getReason();
                 if (reason == ApplicationExitInfo.REASON_CRASH || reason == ApplicationExitInfo.REASON_CRASH_NATIVE
                         || reason == ApplicationExitInfo.REASON_ANR) {
-                    return (reason == ApplicationExitInfo.REASON_ANR ? "El juego dejó de responder" : "El juego se cerró inesperadamente")
-                            + (exit.getDescription() == null ? "" : " (" + exit.getDescription() + ")");
+                    String message = context.getString(reason == ApplicationExitInfo.REASON_ANR
+                            ? R.string.support_diagnostics_anr : R.string.support_diagnostics_crash);
+                    return exit.getDescription() == null ? message : message + "\n" + exit.getDescription();
                 }
             }
         } catch (RuntimeException ignored) { }
@@ -60,20 +61,32 @@ final class Diagnostics {
         context.getSharedPreferences(PREFS, 0).edit().putLong("crash_seen", System.currentTimeMillis()).apply();
     }
 
-    static String summary(Context context) {
+    // Keep the text inside the diagnostic ZIP stable; only the issue preview is localized.
+    static String summary(Context context) { return summary(context, false); }
+
+    private static String summary(Context context, boolean localized) {
         GpuDrivers.Driver driver = GpuDrivers.selected(context);
-        return "NFSU1 Android Evolved " + ReleaseUpdates.installed(context)
-                + "\nAPK ABI: " + (Process.is64Bit() ? "arm64-v8a" : "armeabi-v7a")
-                + "\nTeléfono: " + Build.MANUFACTURER + " " + Build.MODEL
+        String version = ReleaseUpdates.installed(context);
+        String abi = Process.is64Bit() ? "arm64-v8a" : "armeabi-v7a";
+        String phone = Build.MANUFACTURER + " " + Build.MODEL;
+        String soc = Build.VERSION.SDK_INT >= 31 ? Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL : Build.HARDWARE;
+        boolean modsEnabled = GameOptions.get(context, GameOptions.MODS).equals("on");
+        if (localized) return context.getString(R.string.support_diagnostics_summary, version, abi, phone,
+                Build.VERSION.RELEASE, Integer.toString(Build.VERSION.SDK_INT), soc,
+                driver == null ? context.getString(R.string.support_diagnostics_system_driver) : driver.name,
+                GameMods.describe(context, modsEnabled));
+        return "NFSU1 Android Evolved " + version
+                + "\nAPK ABI: " + abi
+                + "\nTeléfono: " + phone
                 + "\nAndroid: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")"
-                + "\nSoC: " + (Build.VERSION.SDK_INT >= 31 ? Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL : Build.HARDWARE)
+                + "\nSoC: " + soc
                 + "\nDriver Vulkan: " + (driver == null ? "Sistema" : driver.name)
-                + "\nMods: " + GameMods.describe(GameOptions.get(context, GameOptions.MODS).equals("on")) + "\n";
+                + "\nMods: " + GameMods.describe(modsEnabled) + "\n";
     }
 
     static File createReport(Context context) throws Exception {
         File directory = new File(context.getCacheDir(), "reports");
-        if (!directory.isDirectory() && !directory.mkdirs()) throw new IOException("No se pudo crear el informe.");
+        if (!directory.isDirectory() && !directory.mkdirs()) throw new IOException(context.getString(R.string.support_diagnostics_create_report_failed));
         File[] old = directory.listFiles();
         if (old != null) for (File file : old)
             if (file.isFile() && file.lastModified() < System.currentTimeMillis() - TimeUnit.DAYS.toMillis(7)) file.delete();
@@ -170,15 +183,13 @@ final class Diagnostics {
         }
         if (key.size() > 35) key = key.subList(key.size() - 35, key.size());
         if (tail.size() > 60) tail = tail.subList(tail.size() - 60, tail.size());
-        String title = "[Android] " + Build.MODEL + ": " + (crash == null ? "" : "cierre inesperado");
+        String title = context.getString(R.string.support_diagnostics_issue_title, Build.MODEL,
+                crash == null ? "" : context.getString(R.string.support_diagnostics_issue_crash));
+        String device = summary(context, true);
+        String frame = lastFrame == null ? "" : context.getString(R.string.support_diagnostics_last_frame, lastFrame);
         while (true) {
-            String body = "### Qué ocurrió\n" + (crash == null ? "" : crash + "\n") + "\n### Pasos para reproducirlo\n\n"
-                    + "### Dispositivo\n" + summary(context)
-                    + "\n### Registro completo\nGuardado en el móvil en **" + zipLocation
-                    + "**. Si puedes, adjúntalo aquí: arrástralo o toca \"Paste, drop, or click to add files\".\n"
-                    + "\n### Resumen técnico\n```\n" + String.join("\n", key)
-                    + (lastFrame == null ? "" : "\nÚltimo fotograma: " + lastFrame)
-                    + "\n--- últimas líneas del juego ---\n" + String.join("\n", tail) + "\n```\n";
+            String body = context.getString(R.string.support_diagnostics_issue_body, crash == null ? "" : crash + "\n",
+                    device, zipLocation, String.join("\n", key), frame, String.join("\n", tail));
             Uri uri = Uri.parse(ISSUES).buildUpon().appendQueryParameter("title", title).appendQueryParameter("body", body).build();
             if (uri.toString().length() <= URL_BUDGET || (tail.isEmpty() && key.size() <= 1)) return uri;
             if (!tail.isEmpty()) tail = tail.subList(Math.min(tail.size(), 5), tail.size());
@@ -194,17 +205,17 @@ final class Diagnostics {
         values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/NFSU1");
         android.content.ContentResolver resolver = context.getContentResolver();
         Uri target = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-        if (target == null) throw new IOException("No se pudo crear el archivo en Descargas.");
+        if (target == null) throw new IOException(context.getString(R.string.support_diagnostics_create_download_failed));
         try (InputStream input = new java.io.FileInputStream(report);
              java.io.OutputStream output = resolver.openOutputStream(target, "w")) {
-            if (output == null) throw new IOException("No se pudo escribir en Descargas.");
+            if (output == null) throw new IOException(context.getString(R.string.support_diagnostics_write_download_failed));
             byte[] buffer = new byte[65536];
             for (int n; (n = input.read(buffer)) != -1;) output.write(buffer, 0, n);
         } catch (IOException error) {
             resolver.delete(target, null, null);
             throw error;
         }
-        return "Descargas/NFSU1/" + report.getName();
+        return context.getString(R.string.support_diagnostics_download_location, report.getName());
     }
 
     private static void add(ZipOutputStream zip, String name, byte[] data) throws IOException {

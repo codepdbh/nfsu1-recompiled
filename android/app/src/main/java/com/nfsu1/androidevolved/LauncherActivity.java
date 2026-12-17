@@ -3,6 +3,7 @@ package com.nfsu1.androidevolved;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -32,21 +33,38 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Launcher in the style of the MW and Carbon ports: game files and JUGAR on the left, options on the
+ * Launcher in the style of the MW and Carbon ports: game files and Play on the left, options on the
  * right (Vulkan driver, resolution, frame cap, widescreen, compatibility).
  */
 public final class LauncherActivity extends Activity {
     private static final int REQUEST_DRIVER_ZIP = 45, REQUEST_DRIVER_PROBE = 46;
     // Launcher accent: Underground orange/red (the NFSU2 port is green).
     private static final int ACCENT = 0xFFFF7A1A;
-    /** {label, guest language name, LANGUAGES/<file>.bin}. */
-    private static final String[][] LANGUAGES = {
-        {"Español", "Spanish", "Spanish"}, {"English", "English", "English"},
-        {"Français", "French", "French"}, {"Deutsch", "German", "German"},
-        {"Italiano", "Italian", "Italian"}, {"Nederlands", "Dutch", "Dutch"},
-        {"Svenska", "Swedish", "Swedish"}, {"한국어", "Korean", "Korean"},
-        {"中文", "Chinese", "Chinese"}
+    private static final String[] APP_LANGUAGES = {"en", "de", "es"};
+    private static final int[] APP_LANGUAGE_LABELS = {
+            R.string.launcher_native_english, R.string.launcher_native_german,
+            R.string.launcher_native_spanish
     };
+    // Guest language names also identify the original LANGUAGES/<name>.bin files.
+    private enum GameLanguage {
+        SPANISH("Spanish", R.string.launcher_language_spanish),
+        ENGLISH("English", R.string.launcher_language_english),
+        FRENCH("French", R.string.launcher_language_french),
+        GERMAN("German", R.string.launcher_language_german),
+        ITALIAN("Italian", R.string.launcher_language_italian),
+        DUTCH("Dutch", R.string.launcher_language_dutch),
+        SWEDISH("Swedish", R.string.launcher_language_swedish),
+        KOREAN("Korean", R.string.launcher_language_korean),
+        CHINESE("Chinese", R.string.launcher_language_chinese);
+
+        final String guestName;
+        final int label;
+
+        GameLanguage(String guestName, int label) {
+            this.guestName = guestName;
+            this.label = label;
+        }
+    }
 
     private LinearLayout checksList, optionsList;
     private TextView status;
@@ -54,6 +72,10 @@ public final class LauncherActivity extends Activity {
     private boolean playAfterProbe, checkingUpdates, resumed;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
+
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLanguage.wrap(base));
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -69,10 +91,10 @@ public final class LauncherActivity extends Activity {
     /** First launch after an update: the installed version's release notes from GitHub. */
     private void showWhatsNew(String version) {
         AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("¡Actualizado a la versión " + version + "!")
-                .setMessage("Cargando las novedades…")
-                .setPositiveButton("Aceptar", (d, which) -> ReleaseUpdates.whatsNewSeen(this))
-                .setNeutralButton("Ver en GitHub", (d, which) -> {
+                .setTitle(getString(R.string.launcher_updated_title, version))
+                .setMessage(R.string.launcher_release_loading)
+                .setPositiveButton(R.string.launcher_ok, (d, which) -> ReleaseUpdates.whatsNewSeen(this))
+                .setNeutralButton(R.string.launcher_github_view, (d, which) -> {
                     ReleaseUpdates.whatsNewSeen(this);
                     openUrl(Uri.parse("https://github.com/codepdbh/nfsu1-recompiled/releases/tag/v" + Uri.encode(version)));
                 })
@@ -84,7 +106,7 @@ public final class LauncherActivity extends Activity {
             int start = notes == null ? -1 : notes.indexOf("Novedades");
             if (start > 0) notes = notes.substring(start);
             dialog.setMessage(notes != null ? notes
-                    : "No se pudieron cargar las novedades (sin conexión o aún no publicadas). Puedes verlas en GitHub.");
+                    : getString(R.string.launcher_release_unavailable));
         });
     }
 
@@ -96,9 +118,9 @@ public final class LauncherActivity extends Activity {
         if (crash != null) {
             Diagnostics.acknowledgeCrashes(this);
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("El juego se cerró").setMessage(crash + ".\n\n¿Quieres enviar el registro completo a GitHub para que se pueda corregir?")
-                    .setPositiveButton("Reportar en GitHub", (dialog, which) -> prepareReport(crash))
-                    .setNegativeButton("Ahora no", null).show();
+                    .setTitle(R.string.launcher_crash_title).setMessage(getString(R.string.launcher_crash_prompt, crash))
+                    .setPositiveButton(R.string.launcher_report_github, (dialog, which) -> prepareReport(crash))
+                    .setNegativeButton(R.string.launcher_not_now, null).show();
         }
     }
 
@@ -117,7 +139,7 @@ public final class LauncherActivity extends Activity {
         columns.setPadding(dp(24), dp(10), dp(24), dp(10));
         screen.addView(columns, new FrameLayout.LayoutParams(-1, -1));
 
-        // Left: logo, game files and JUGAR.
+        // Left: logo, game files and Play.
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -135,8 +157,8 @@ public final class LauncherActivity extends Activity {
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.setPadding(dp(14), 0, 0, 0);
-        titles.addView(label("Need for Speed Underground", 18, Color.WHITE, true));
-        titles.addView(label("PC · recompilado de forma nativa para Android", 12, 0x99FFFFFF, false));
+        titles.addView(label(getString(R.string.launcher_game_title), 18, Color.WHITE, true));
+        titles.addView(label(getString(R.string.launcher_subtitle), 12, 0x99FFFFFF, false));
         header.addView(titles);
         left.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
@@ -144,7 +166,7 @@ public final class LauncherActivity extends Activity {
         LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(-1, -2);
         cardParams.topMargin = dp(8);
         left.addView(card, cardParams);
-        card.addView(label("ARCHIVOS DEL JUEGO", 12, ACCENT, true));
+        card.addView(label(getString(R.string.launcher_game_files), 12, ACCENT, true));
         status = label("", 13, 0xDDFFFFFF, false);
         status.setPadding(0, dp(4), 0, dp(6));
         card.addView(status);
@@ -152,21 +174,23 @@ public final class LauncherActivity extends Activity {
         checksList.setOrientation(LinearLayout.VERTICAL);
         card.addView(checksList);
 
-        play = actionButton("JUGAR", true);
+        play = actionButton(getString(R.string.launcher_play), true);
         play.setOnClickListener(view -> play());
         LinearLayout.LayoutParams playParams = new LinearLayout.LayoutParams(-1, dp(54));
         playParams.topMargin = dp(8);
         left.addView(play, playParams);
 
-        access = actionButton("Permitir acceso a memoria interna/nfsu1", false);
+        access = actionButton(getString(R.string.launcher_allow_access), false);
         access.setOnClickListener(view -> requestAccess());
-        LinearLayout.LayoutParams accessParams = new LinearLayout.LayoutParams(-1, dp(46));
+        LinearLayout.LayoutParams accessParams = new LinearLayout.LayoutParams(-1, -2);
+        access.setMinHeight(dp(46));
         accessParams.topMargin = dp(10);
         left.addView(access, accessParams);
 
-        Button channel = actionButton("Canal del desarrollador oficial", false);
+        Button channel = actionButton(getString(R.string.launcher_developer_channel), false);
         channel.setOnClickListener(view -> openChannel());
-        LinearLayout.LayoutParams channelParams = new LinearLayout.LayoutParams(-1, dp(46));
+        LinearLayout.LayoutParams channelParams = new LinearLayout.LayoutParams(-1, -2);
+        channel.setMinHeight(dp(46));
         channelParams.topMargin = dp(10);
         left.addView(channel, channelParams);
 
@@ -175,8 +199,8 @@ public final class LauncherActivity extends Activity {
         LinearLayout.LayoutParams rightParams = new LinearLayout.LayoutParams(0, -1, 1f);
         rightParams.leftMargin = dp(24);
         columns.addView(right, rightParams);
-        right.addView(label("OPCIONES", 12, ACCENT, true));
-        TextView note = label("Se aplican al pulsar JUGAR.", 12, 0x88FFFFFF, false);
+        right.addView(label(getString(R.string.launcher_options), 12, ACCENT, true));
+        TextView note = label(getString(R.string.launcher_options_note), 12, 0x88FFFFFF, false);
         note.setPadding(0, dp(2), 0, dp(4));
         right.addView(note);
         ScrollView scroll = new ScrollView(this);
@@ -192,23 +216,23 @@ public final class LauncherActivity extends Activity {
         File root = gameRoot();
         checksList.removeAllViews();
         boolean exe = allowed && new File(root, "Speed.exe").isFile();
-        addCheck("Speed.exe", exe, true);
+        addCheck("Speed.exe", exe);
         StringBuilder missing = new StringBuilder();
         for (String folder : new String[] {"GLOBAL", "TRACKS", "CARS", "FRONTEND", "LANGUAGES"})
             if (!(allowed && new File(root, folder).isDirectory())) missing.append(missing.length() == 0 ? "" : ", ").append(folder);
-        addCheck(missing.length() == 0 ? "Carpetas del juego" : "Faltan carpetas: " + missing, missing.length() == 0, true);
+        addCheck(missing.length() == 0 ? getString(R.string.launcher_game_folders) : getString(R.string.launcher_folders_missing, missing), missing.length() == 0);
         // Without it the game has no text: JUGAR stays off, so say which file is missing.
         boolean language = allowed && !languages().isEmpty();
-        if (exe && !language) addCheck("Falta LANGUAGES/<idioma>.bin", false, true);
+        if (exe && !language) addCheck(getString(R.string.launcher_language_missing), false);
         boolean ready = exe && language;
-        status.setText(!allowed ? "Permite el acceso a archivos para leer memoria interna/nfsu1."
-                : ready ? "Memoria interna/nfsu1" : "Copia los archivos de tu juego en memoria interna/nfsu1.");
+        status.setText(!allowed ? getString(R.string.launcher_storage_permission)
+                : ready ? getString(R.string.launcher_storage_path) : getString(R.string.launcher_storage_copy));
         if (ready) {
             // The mods folder (GameMods): created with its instructions, its mods listed here.
-            GameMods.prepare();
+            GameMods.prepare(this);
             List<String> mods = GameMods.names();
             if (!mods.isEmpty()) addCheck(GameOptions.get(this, GameOptions.MODS).equals("on")
-                    ? String.format("Mods: %s", String.join(", ", mods)) : String.format("Mods desactivados en Opciones (%d en la carpeta)", mods.size()), true, true);
+                    ? getString(R.string.launcher_mods_list, String.join(", ", mods)) : getString(R.string.launcher_mods_disabled, mods.size()), true);
         }
         play.setEnabled(ready);
         play.setAlpha(ready ? 1f : .45f);
@@ -221,48 +245,77 @@ public final class LauncherActivity extends Activity {
         GpuDrivers.Driver driver = GpuDrivers.selected(this);
         // Custom drivers (libadrenotools) exist only in the 64-bit build.
         if (android.os.Process.is64Bit())
-            optionsList.addView(optionRow("Driver Vulkan", driver == null ? "Del sistema" : driver.name, this::chooseDriver));
-        optionsList.addView(optionRow("Probar driver", "GPU y funciones Vulkan", () -> probeDriver(false)));
-        optionsList.addView(optionRow("Idioma", languageLabel(), this::chooseLanguage));
-        optionsList.addView(optionRow("Reiniciar caché gráfica", "Regenerar shaders", () -> GraphicsCache.prompt(this)));
+            optionsList.addView(optionRow(getString(R.string.launcher_vulkan_driver), driver == null ? getString(R.string.launcher_system_default) : driver.name, this::chooseDriver));
+        optionsList.addView(optionRow(getString(R.string.launcher_probe_driver), getString(R.string.launcher_probe_subtitle), () -> probeDriver(false)));
+        optionsList.addView(optionRow(getString(R.string.launcher_app_language),
+                getString(APP_LANGUAGE_LABELS[appLanguageIndex()]), this::chooseAppLanguage));
+        optionsList.addView(optionRow(getString(R.string.launcher_game_language), gameLanguageLabel(), this::chooseGameLanguage));
+        optionsList.addView(optionRow(getString(R.string.launcher_cache_reset), getString(R.string.launcher_cache_subtitle), () -> GraphicsCache.prompt(this)));
         for (GameOptions.Option option : GameOptions.ALL)
-            optionsList.addView(optionRow(option.title, option.label(GameOptions.get(this, option.key)), () -> chooseOption(option)));
-        optionsList.addView(optionRow("Servidor online", GameOptions.onlineServer(this), this::chooseOnlineServer));
-        optionsList.addView(optionRow("Buscar actualizaciones",
-                checkingUpdates ? "Comprobando GitHub…" : "Versión " + ReleaseUpdates.installed(this), () -> checkUpdates(true)));
-        optionsList.addView(optionRow("Reportar un problema", "Log completo a GitHub", () -> prepareReport(null)));
+            optionsList.addView(optionRow(getString(option.title), option.label(this, GameOptions.get(this, option.key)), () -> chooseOption(option)));
+        optionsList.addView(optionRow(getString(R.string.launcher_online_server), GameOptions.onlineServer(this), this::chooseOnlineServer));
+        optionsList.addView(optionRow(getString(R.string.launcher_update_check),
+                checkingUpdates ? getString(R.string.launcher_update_checking) : getString(R.string.launcher_version, ReleaseUpdates.installed(this)), () -> checkUpdates(true)));
+        optionsList.addView(optionRow(getString(R.string.launcher_report_problem), getString(R.string.launcher_report_subtitle), () -> prepareReport(null)));
     }
 
     // ---- Options ---------------------------------------------------------------------------------------
 
-    private List<String[]> languages() {
-        List<String[]> found = new ArrayList<>();
+    private int appLanguageIndex() {
+        String current = AppLanguage.current(this);
+        for (int i = 0; i < APP_LANGUAGES.length; i++) if (APP_LANGUAGES[i].equals(current)) return i;
+        return 0;
+    }
+
+    private void chooseAppLanguage() {
+        String[] names = new String[APP_LANGUAGE_LABELS.length];
+        for (int i = 0; i < names.length; i++) names[i] = getString(APP_LANGUAGE_LABELS[i]);
+        int checked = appLanguageIndex();
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.launcher_app_language)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which == checked) return;
+                    if (AppLanguage.save(this, APP_LANGUAGES[which])) recreate();
+                    else message(R.string.launcher_app_language, getString(R.string.launcher_app_language_save_error));
+                }).setNegativeButton(R.string.launcher_cancel, null).show();
+    }
+
+    private List<GameLanguage> languages() {
+        List<GameLanguage> found = new ArrayList<>();
         File root = gameRoot();
-        for (String[] language : LANGUAGES)
-            if (new File(root, "LANGUAGES/" + language[2] + ".bin").isFile()) found.add(language);
+        for (GameLanguage language : GameLanguage.values())
+            if (new File(root, "LANGUAGES/" + language.guestName + ".bin").isFile()) found.add(language);
         return found;
     }
 
-    private String languageLabel() {
+    private String gameLanguageLabel() {
         String current = GameOptions.language(this);
-        for (String[] language : LANGUAGES) if (language[1].equals(current)) return language[0];
+        for (GameLanguage language : GameLanguage.values())
+            if (language.guestName.equals(current)) return getString(language.label);
         return current;
     }
 
-    private void chooseLanguage() {
-        List<String[]> found = allowed() ? languages() : new ArrayList<>();
-        if (found.isEmpty()) { message("Idioma", "No se encontraron idiomas en memoria interna/nfsu1/LANGUAGES."); return; }
-        String[] names = new String[found.size()];
-        int checked = 0;
-        for (int i = 0; i < names.length; i++) {
-            names[i] = found.get(i)[0];
-            if (found.get(i)[1].equals(GameOptions.language(this))) checked = i;
+    private void chooseGameLanguage() {
+        List<GameLanguage> found = allowed() ? languages() : new ArrayList<>();
+        if (found.isEmpty()) {
+            message(R.string.launcher_game_language, getString(R.string.launcher_game_language_empty));
+            return;
         }
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Idioma")
+        String[] names = new String[found.size()];
+        String current = GameOptions.language(this);
+        int checked = -1;
+        for (int i = 0; i < names.length; i++) {
+            GameLanguage language = found.get(i);
+            names[i] = getString(language.label);
+            if (language.guestName.equals(current)) checked = i;
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.launcher_game_language)
                 .setSingleChoiceItems(names, checked, (dialog, which) -> {
-                    GameOptions.prefs(this).edit().putString(GameOptions.LANGUAGE, found.get(which)[1]).apply();
+                    GameOptions.prefs(this).edit().putString(GameOptions.LANGUAGE, found.get(which).guestName).apply();
                     dialog.dismiss(); refreshOptions();
-                }).setNegativeButton("Cancelar", null).show();
+                }).setNegativeButton(R.string.launcher_cancel, null).show();
     }
 
     private void chooseOption(GameOptions.Option option) {
@@ -270,10 +323,10 @@ public final class LauncherActivity extends Activity {
         int checked = 0;
         for (int i = 0; i < option.values.length; i++) if (option.values[i].equals(current)) checked = i;
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(option.title)
-                .setSingleChoiceItems(option.labels, checked, (dialog, which) -> {
+                .setSingleChoiceItems(option.labels(this), checked, (dialog, which) -> {
                     GameOptions.set(this, option.key, option.values[which]);
                     dialog.dismiss(); refreshOptions();
-                }).setNegativeButton("Cancelar", null).show();
+                }).setNegativeButton(R.string.launcher_cancel, null).show();
     }
 
     private void chooseOnlineServer() {
@@ -286,20 +339,20 @@ public final class LauncherActivity extends Activity {
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(input);
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Servidor online")
-                .setMessage("El modo online del juego (EA Nation) se conecta a este servidor de la comunidad en lugar de los servidores de EA, ya cerrados.")
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(R.string.launcher_online_server)
+                .setMessage(R.string.launcher_online_server_help)
                 .setView(box)
-                .setPositiveButton("Guardar", (dialog, which) -> {
+                .setPositiveButton(R.string.launcher_save, (dialog, which) -> {
                     String value = input.getText().toString().trim();
-                    if (!GameOptions.validServer(value)) { message("Servidor online", "\"" + value + "\" no es un nombre de servidor válido."); return; }
+                    if (!GameOptions.validServer(value)) { message(R.string.launcher_online_server, getString(R.string.launcher_online_server_invalid, value)); return; }
                     GameOptions.prefs(this).edit().putString(GameOptions.ONLINE_SERVER, value).apply();
                     refreshOptions();
                 })
-                .setNeutralButton("Restaurar", (dialog, which) -> {
+                .setNeutralButton(R.string.launcher_restore, (dialog, which) -> {
                     GameOptions.prefs(this).edit().remove(GameOptions.ONLINE_SERVER).apply();
                     refreshOptions();
                 })
-                .setNegativeButton("Cancelar", null).show();
+                .setNegativeButton(R.string.launcher_cancel, null).show();
     }
 
     /** Title of the driver dialog: this phone's GPU and the driver that suits it (GpuAdvice). */
@@ -311,12 +364,12 @@ public final class LauncherActivity extends Activity {
         int padding = Math.round(22 * density);
         box.setPadding(padding, padding, padding, Math.round(6 * density));
         android.widget.TextView title = new android.widget.TextView(this);
-        title.setText("Driver Vulkan");
+        title.setText(R.string.launcher_vulkan_driver);
         title.setTextSize(20);
         title.setTextColor(0xFFFFFFFF);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         android.widget.TextView advice = new android.widget.TextView(this);
-        advice.setText((renderer.isEmpty() ? "" : "GPU: " + renderer + "\n") + GpuAdvice.advice(GpuAdvice.family(renderer)));
+        advice.setText((renderer.isEmpty() ? "" : getString(R.string.launcher_gpu_line, renderer) + "\n") + GpuAdvice.advice(this, GpuAdvice.family(renderer)));
         advice.setTextSize(14);
         advice.setTextColor(0xCCFFFFFF);
         advice.setPadding(0, Math.round(8 * density), 0, 0);
@@ -328,7 +381,7 @@ public final class LauncherActivity extends Activity {
     private void chooseDriver() {
         List<GpuDrivers.Driver> drivers = GpuDrivers.list(this);
         String[] names = new String[drivers.size() + 1];
-        names[0] = "Driver del sistema";
+        names[0] = getString(R.string.launcher_system_driver);
         int selected = 0;
         for (int i = 0; i < drivers.size(); ++i) {
             names[i + 1] = drivers.get(i).name;
@@ -340,18 +393,18 @@ public final class LauncherActivity extends Activity {
                     refreshOptions(); dialog.dismiss();
                     String renderer = GpuAdvice.renderer(this);
                     if (which > 0 && GpuAdvice.mismatched(GpuAdvice.family(renderer), drivers.get(which - 1).name))
-                        message("Driver Vulkan", String.format(java.util.Locale.ROOT, "Este driver no es para tu GPU (%s): el juego probablemente no arrancará. Elige el driver del sistema o uno hecho para tu GPU.", renderer));
+                        message(R.string.launcher_vulkan_driver, getString(R.string.launcher_driver_mismatch, renderer));
                 })
-                .setPositiveButton("Importar ZIP", (dialog, which) -> startActivityForResult(
+                .setPositiveButton(R.string.launcher_import_zip, (dialog, which) -> startActivityForResult(
                         new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),
                         REQUEST_DRIVER_ZIP))
-                .setNeutralButton("Eliminar seleccionado", (dialog, which) -> {
+                .setNeutralButton(R.string.launcher_driver_remove, (dialog, which) -> {
                     GpuDrivers.Driver driver = GpuDrivers.selected(this);
                     if (driver == null) return;
                     try { GpuDrivers.remove(this, driver); refreshOptions(); }
-                    catch (java.io.IOException error) { message("Driver Vulkan", error.getMessage()); }
+                    catch (java.io.IOException error) { message(R.string.launcher_vulkan_driver, getString(R.string.launcher_driver_remove_error, errorDetail(error))); }
                 })
-                .setNegativeButton("Volver", null).show();
+                .setNegativeButton(R.string.launcher_back, null).show();
     }
 
     private void probeDriver(boolean thenPlay) {
@@ -361,7 +414,7 @@ public final class LauncherActivity extends Activity {
     }
 
     private void showDriverReport(String report) {
-        play.setEnabled(true);
+        refresh();
         try {
             org.json.JSONObject gpu = new org.json.JSONObject(report);
             boolean failed = gpu.optBoolean("driverLoadFailed") || gpu.has("probeError");
@@ -370,39 +423,62 @@ public final class LauncherActivity extends Activity {
             // probe checks may still run the game (issue #1107), so offer it.
             boolean wantedToPlay = playAfterProbe && !failed;
             playAfterProbe = false;
-            String text = failed ? "No se pudo usar el driver: " + gpu.optString("probeError", "error al iniciar Vulkan.")
-                    : "GPU: " + gpu.optString("gpu") + "\nVulkan: " + gpu.optString("vulkan")
-                      + "\nDriver: " + gpu.optString("driverName", "—") + " " + gpu.optString("driverInfo", "")
-                      + "\nTexturas BC: " + (gpu.optBoolean("bcTextures") ? "en la GPU" : "se convierten en la CPU")
+            String text = failed ? getString(R.string.launcher_probe_failure,
+                    gpu.optString("probeError", getString(R.string.launcher_probe_init_error)))
+                    : getString(R.string.launcher_gpu_line, gpu.optString("gpu"))
+                      + "\n" + getString(R.string.launcher_probe_vulkan, gpu.optString("vulkan"))
+                      + "\n" + getString(R.string.launcher_probe_driver_info, gpu.optString("driverName", "—"), gpu.optString("driverInfo"))
+                      + "\n" + getString(R.string.launcher_probe_bc_textures, getString(gpu.optBoolean("bcTextures")
+                              ? R.string.launcher_probe_texture_gpu : R.string.launcher_probe_texture_cpu))
                       + (gpu.optString("vertexFormatsMissing").isEmpty() ? ""
-                              : "\nTipos de vértice sin soporte: " + gpu.optString("vertexFormatsMissing"))
-                      + "\n" + (gpu.optBoolean("compatible") ? "Compatible con el juego."
-                              : "Faltan funciones: " + gpu.optJSONArray("missing"));
-            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("Prueba del driver Vulkan").setMessage(text).setPositiveButton("Aceptar", null)
-                    .setNeutralButton("Usar driver del sistema", (dialog, which) -> { GpuDrivers.select(this, ""); refreshOptions(); })
-                    .setNegativeButton(wantedToPlay ? "Jugar igualmente" : null, wantedToPlay ? (dialog, which) -> launch() : null)
-                    .show();
-        } catch (Exception error) { message("Prueba del driver Vulkan", "Diagnóstico no válido: " + error.getMessage()); }
+                              : "\n" + getString(R.string.launcher_probe_vertex_missing, gpu.optString("vertexFormatsMissing")))
+                      + "\n" + (gpu.optBoolean("compatible") ? getString(R.string.launcher_probe_compatible)
+                              : getString(R.string.launcher_probe_features_missing, gpu.optJSONArray("missing")));
+            showDriverResult(text, wantedToPlay);
+        } catch (Exception error) {
+            playAfterProbe = false;
+            message(R.string.launcher_probe_title, getString(R.string.launcher_probe_invalid, errorDetail(error)));
+        }
+    }
+
+    private void showDriverResult(String text, boolean wantedToPlay) {
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.launcher_probe_title).setMessage(text).setPositiveButton(R.string.launcher_ok, null)
+                .setNeutralButton(R.string.launcher_probe_use_system, (d, which) -> {
+                    GpuDrivers.select(this, ""); refreshOptions();
+                });
+        if (wantedToPlay) dialog.setNegativeButton(R.string.launcher_play_anyway, (d, which) -> launch());
+        dialog.show();
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_DRIVER_PROBE) {
-            showDriverReport(resultCode == RESULT_OK && data != null ? data.getStringExtra("gpu_report")
-                    : "{\"probeError\":\"La prueba se cerró o fue cancelada.\",\"driverLoadFailed\":true}");
+            if (resultCode == RESULT_OK && data != null && data.getStringExtra("gpu_report") != null) {
+                showDriverReport(data.getStringExtra("gpu_report"));
+            } else {
+                playAfterProbe = false;
+                refresh();
+                showDriverResult(getString(R.string.launcher_probe_failure, getString(R.string.launcher_probe_cancelled)), false);
+            }
         } else if (requestCode == REQUEST_DRIVER_ZIP && resultCode == RESULT_OK && data != null && data.getData() != null) {
             Uri zip = data.getData();
-            status.setText("Importando driver Vulkan…");
+            status.setText(R.string.launcher_driver_importing);
             worker.execute(() -> {
                 try {
                     GpuDrivers.Driver driver = GpuDrivers.importZip(this, zip);
                     main.post(() -> {
-                        GpuDrivers.select(this, driver.id); refresh();
-                        status.setText("Driver importado: " + driver.name + ". Usa Probar driver para comprobarlo.");
+                        GpuDrivers.select(this, driver.id);
+                        if (isFinishing() || isDestroyed()) return;
+                        refresh();
+                        status.setText(getString(R.string.launcher_driver_imported, driver.name));
                     });
                 } catch (Exception error) {
-                    main.post(() -> { refresh(); message("Driver Vulkan", "No se pudo importar el driver: " + error.getMessage()); });
+                    main.post(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        refresh();
+                        message(R.string.launcher_vulkan_driver, getString(R.string.launcher_driver_import_error, errorDetail(error)));
+                    });
                 }
             });
         }
@@ -418,21 +494,19 @@ public final class LauncherActivity extends Activity {
             checkingUpdates = false;
             if (isFinishing() || isDestroyed()) return;
             refreshOptions();
-            if (result.error != null) { if (manual) message("Actualizaciones", result.error); return; }
+            if (result.error != null) { if (manual) message(R.string.launcher_updates, result.error); return; }
             if (!ReleaseVersion.newer(result.tag, ReleaseUpdates.installed(this))) {
-                if (manual) message("Actualizaciones", "Tienes la versión " + ReleaseUpdates.installed(this)
-                        + ". No hay una versión más reciente en GitHub.");
+                if (manual) message(R.string.launcher_updates, getString(R.string.launcher_update_current, ReleaseUpdates.installed(this)));
                 return;
             }
             android.content.SharedPreferences updates = ReleaseUpdates.prefs(this);
             if (!manual && result.tag.equals(updates.getString("notified_tag", ""))) return;
             updates.edit().putString("notified_tag", result.tag).apply();
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("Nueva versión disponible: " + result.tag)
-                    .setMessage("Puedes descargarla desde GitHub o seguir jugando con esta versión. Instala el APK encima "
-                            + "del actual para conservar tus partidas y ajustes.")
-                    .setPositiveButton("Actualizar", (dialog, which) -> openUrl(Uri.parse(result.url)))
-                    .setNegativeButton("Más tarde", null).show();
+                    .setTitle(getString(R.string.launcher_update_available, result.tag))
+                    .setMessage(R.string.launcher_update_instructions)
+                    .setPositiveButton(R.string.launcher_update_install, (dialog, which) -> openUrl(Uri.parse(result.url)))
+                    .setNegativeButton(R.string.launcher_later, null).show();
         });
     }
 
@@ -442,31 +516,34 @@ public final class LauncherActivity extends Activity {
      * and the player is told where the ZIP is to attach it.
      */
     private void prepareReport(String crash) {
-        status.setText("Preparando el registro…");
+        status.setText(R.string.launcher_report_preparing);
         worker.execute(() -> {
             try {
                 File report = Diagnostics.createReport(this);
                 String location = Diagnostics.saveToDownloads(this, report);
                 Uri issue = Diagnostics.issueUri(this, crash, location);
                 main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     refresh();
                     new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                            .setTitle("Reportar en GitHub")
-                            .setMessage("El registro completo se ha guardado en:\n" + location
-                                    + "\n\nSe abrirá la issue en GitHub con un resumen técnico ya escrito. Describe qué pasó y, "
-                                    + "si puedes, adjunta ese ZIP (GitHub no permite adjuntarlo automáticamente).")
-                            .setPositiveButton("Abrir GitHub", (dialog, which) -> openUrl(issue))
-                            .setNegativeButton("Cancelar", null).show();
+                            .setTitle(R.string.launcher_report_github)
+                            .setMessage(getString(R.string.launcher_report_saved, location))
+                            .setPositiveButton(R.string.launcher_github_open, (dialog, which) -> openUrl(issue))
+                            .setNegativeButton(R.string.launcher_cancel, null).show();
                 });
             } catch (Exception error) {
-                main.post(() -> { refresh(); message("Reportar un problema", "No se pudo preparar el registro: " + error.getMessage()); });
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    refresh();
+                    message(R.string.launcher_report_problem, getString(R.string.launcher_report_failed, errorDetail(error)));
+                });
             }
         });
     }
 
     private void openUrl(Uri uri) {
         try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
-        catch (android.content.ActivityNotFoundException error) { message("GitHub", "No hay un navegador para abrir " + uri); }
+        catch (android.content.ActivityNotFoundException error) { message(R.string.launcher_link_title, getString(R.string.launcher_browser_missing, uri)); }
     }
 
     // ---- Launch ----------------------------------------------------------------------------------------
@@ -499,9 +576,9 @@ public final class LauncherActivity extends Activity {
         if (code.isEmpty() || key.equals(GameOptions.prefs(this).getString("mods_unsupported_shown", ""))) return false;
         GameOptions.prefs(this).edit().putString("mods_unsupported_shown", key).apply();
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Mods no compatibles")
-                .setMessage(String.format("Estos archivos de la carpeta mods son programas (.asi, .dll o .exe) y no pueden funcionar en Android: el juego es una traducción del ejecutable original. Se ignoran. Los mods de datos (coches, texturas, vinilos...) sí funcionan.\n\n%s", String.join("\n", code)))
-                .setPositiveButton("Jugar así", (dialog, which) -> play())
+                .setTitle(R.string.launcher_mods_unsupported)
+                .setMessage(getString(R.string.launcher_mods_unsupported_message, String.join("\n", code)))
+                .setPositiveButton(R.string.launcher_play_as_is, (dialog, which) -> play())
                 .show();
         return true;
     }
@@ -511,10 +588,10 @@ public final class LauncherActivity extends Activity {
                 || GameOptions.prefs(this).getBoolean("abi_asked", false)) return false;
         GameOptions.prefs(this).edit().putBoolean("abi_asked", true).apply();
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Versión de 64 bits disponible")
-                .setMessage("Tu teléfono es de 64 bits, pero tienes instalado el APK de 32 bits (armeabi-v7a). El APK arm64 va más rápido y admite drivers Turnip y PanVK. Se instala encima de esta versión y conserva tus partidas y ajustes.")
-                .setPositiveButton("Descargar arm64", (dialog, which) -> openUrl(Uri.parse(ReleaseUpdates.LATEST_PAGE)))
-                .setNegativeButton("Jugar así", (dialog, which) -> play())
+                .setTitle(R.string.launcher_abi_title)
+                .setMessage(R.string.launcher_abi_message)
+                .setPositiveButton(R.string.launcher_abi_download, (dialog, which) -> openUrl(Uri.parse(ReleaseUpdates.LATEST_PAGE)))
+                .setNegativeButton(R.string.launcher_play_as_is, (dialog, which) -> play())
                 .show();
         return true;
     }
@@ -528,14 +605,14 @@ public final class LauncherActivity extends Activity {
         if (!weak || !(resolution.equals("100") || resolution.equals("75"))) return false;
         GameOptions.prefs(this).edit().putBoolean("light_settings_asked", true).apply();
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Ajustes para tu teléfono")
-                .setMessage("La GPU de este teléfono no llega a resolución nativa o al 75%: el juego va lento y el sonido se corta. ¿Usar resolución al 50%? Puedes cambiarlo después en Opciones.")
-                .setPositiveButton("Usar ajustes ligeros", (dialog, which) -> {
+                .setTitle(R.string.launcher_light_title)
+                .setMessage(getString(R.string.launcher_light_message))
+                .setPositiveButton(R.string.launcher_light_apply, (dialog, which) -> {
                     GameOptions.prefs(this).edit().putString(GameOptions.RESOLUTION, "50").apply();
                     refreshOptions();
                     play();
                 })
-                .setNegativeButton("Jugar así", (dialog, which) -> play())
+                .setNegativeButton(R.string.launcher_play_as_is, (dialog, which) -> play())
                 .show();
         return true;
     }
@@ -594,9 +671,8 @@ public final class LauncherActivity extends Activity {
 
     // ---- Widgets ---------------------------------------------------------------------------------------
 
-    private void addCheck(String name, boolean ok, boolean required) {
-        TextView row = label((ok ? "✓  " : required ? "✗  " : "!  ") + name + (ok || required ? "" : " · opcional"), 13,
-                ok ? 0xFF7CD992 : required ? 0xFFFF6B6B : 0xFFFFC857, false);
+    private void addCheck(String name, boolean ok) {
+        TextView row = label((ok ? "✓  " : "✗  ") + name, 13, ok ? 0xFF7CD992 : 0xFFFF6B6B, false);
         row.setPadding(0, dp(2), 0, dp(2));
         checksList.addView(row);
     }
@@ -637,7 +713,7 @@ public final class LauncherActivity extends Activity {
     static final String CHANNEL = "https://www.youtube.com/@daniel54bhp";
     private void openChannel() {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(CHANNEL))); }
-        catch (android.content.ActivityNotFoundException e) { android.widget.Toast.makeText(this, CHANNEL, android.widget.Toast.LENGTH_LONG).show(); }
+        catch (android.content.ActivityNotFoundException e) { message(R.string.launcher_link_title, getString(R.string.launcher_browser_missing, CHANNEL)); }
     }
 
     private Button actionButton(String text, boolean primary) {
@@ -667,9 +743,14 @@ public final class LauncherActivity extends Activity {
         return t;
     }
 
-    private void message(String title, String text) {
+    private static String errorDetail(Exception error) {
+        String detail = error.getLocalizedMessage();
+        return detail != null ? detail : error.getClass().getSimpleName();
+    }
+
+    private void message(int title, String text) {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(title).setMessage(text).setPositiveButton("Aceptar", null).show();
+                .setTitle(title).setMessage(text).setPositiveButton(R.string.launcher_ok, null).show();
     }
 
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
