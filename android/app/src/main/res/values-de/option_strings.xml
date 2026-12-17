@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="option_resolution">Interne Auflösung</string>
+    <string name="option_resolution_native">Nativ · beste Qualität</string>
+    <string name="option_resolution_balanced">75 % · ausgewogen</string>
+    <string name="option_resolution_performance">50 % · beste Leistung</string>
+    <string name="option_resolution_720p">1280×720 · 16:9</string>
+    <string name="option_fps">FPS-Limit</string>
+    <string name="option_fps_30">30 FPS · spart Akku</string>
+    <string name="option_fps_60">60 FPS</string>
+    <string name="option_fps_90">90 FPS</string>
+    <string name="option_fps_120">120 FPS</string>
+    <string name="option_fps_unlimited">Unbegrenzt</string>
+    <string name="option_widescreen">Breitbild</string>
+    <string name="option_widescreen_on">HUD und Kamera angepasst</string>
+    <string name="option_widescreen_off">Original 4:3 gestreckt</string>
+    <string name="option_minimap">Minikarte</string>
+    <string name="option_minimap_top">Oben links</string>
+    <string name="option_minimap_bottom">Unten links (Original)</string>
+    <string name="option_latency">CPU/GPU-Synchronisierung</string>
+    <string name="option_latency_performance">Leistung · CPU und GPU parallel</string>
+    <string name="option_latency_low">Geringe Latenz · weniger FPS</string>
+    <string name="option_textures">Komprimierte Texturen</string>
+    <string name="option_textures_auto">Automatisch · GPU, sofern unterstützt</string>
+    <string name="option_textures_cpu">Auf der CPU dekodieren · kompatibler</string>
+    <string name="option_controller">Bluetooth-/USB-Controller</string>
+    <string name="option_controller_keys">Tastaturmodus · RT gibt Gas, LT bremst</string>
+    <string name="option_controller_directinput">DirectInput-Joystick · Belegung im Spiel</string>
+    <string name="option_mods">Mods (Ordner „mods“)</string>
+    <string name="option_mods_on">An · Mods aus dem Ordner „mods“ laden</string>
+    <string name="option_mods_off">Aus · Originalspiel</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mods folder and diagnostic mod summary -->
+    <string name="support_mods_none">none</string>
+    <string name="support_mods_disabled">disabled; %1$s</string>
+    <string name="support_mods_unsupported">%1$s; unsupported: %2$s</string>
+    <string name="support_mods_readme">"NFS Underground Android Evolved mods folder\n\nPut each mod in its own folder here, using the same structure as the game folder:\n  mods/MyMod/CARS/...\n  mods/MyMod/GLOBAL/...\nThe game reads mod files instead of the originals. The game folder is not changed.\nTo remove a mod, delete its folder. To turn mods off, use the launcher options.\n\n- If two mods change the same file, the one that comes last alphabetically wins (use 01_, 02_, etc.).\n- Mods in an extra folder also work (MyMod/Need for Speed/CARS/...).\n- Only data mods work: cars, textures, vinyls, tracks and languages (.bin, .bun, .lzc, etc.).\n  Mods with .asi, .dll or a modified .exe will not work: the game is a translation of the original speed.exe.\n- If the game crashes with a mod, turn mods off and try again before reporting the crash.\n"</string>
+
+    <!-- GPU driver import and removal errors -->
+    <string name="support_driver_create_directory_failed">Could not create the driver folder.</string>
+    <string name="support_driver_open_zip_failed">Could not open the ZIP file.</string>
+    <string name="support_driver_missing_metadata">The driver ZIP is missing meta.json.</string>
+    <string name="support_driver_invalid_library_name">libraryName is invalid.</string>
+    <string name="support_driver_android_too_old">This driver requires a newer version of Android.</string>
+    <string name="support_driver_invalid_name">Invalid driver name.</string>
+    <string name="support_driver_install_failed">Could not install the driver.</string>
+    <string name="support_driver_install_package_failed">Could not install the package.</string>
+    <string name="support_driver_duplicate_metadata">The package contains more than one meta.json file and is ambiguous.</string>
+    <string name="support_driver_protect_library_failed">Could not make the driver library read-only.</string>
+    <string name="support_driver_invalid_path">Invalid driver path.</string>
+    <string name="support_driver_zip_too_many_entries">The ZIP contains too many entries.</string>
+    <string name="support_driver_zip_invalid_paths">The ZIP contains invalid or duplicate paths.</string>
+    <string name="support_driver_zip_create_directory_failed">Could not create a folder for the ZIP contents.</string>
+    <string name="support_driver_zip_too_large">The driver package is too large.</string>
+    <string name="support_driver_zip_invalid_library">The driver must be an Android ARM64 library (.so), not a PC or 32-bit library.</string>
+    <string name="support_driver_zip_unexpected_link">Unexpected symbolic link in the driver package.</string>
+    <string name="support_driver_delete_failed">Could not delete %1$s</string>
+
+    <!-- Crash dialogs and GitHub issue draft -->
+    <string name="support_diagnostics_anr">The game stopped responding</string>
+    <string name="support_diagnostics_crash">The game closed unexpectedly</string>
+    <string name="support_diagnostics_system_driver">System</string>
+    <string name="support_diagnostics_create_report_failed">Could not create the report.</string>
+    <string name="support_diagnostics_create_download_failed">Could not create the file in Downloads.</string>
+    <string name="support_diagnostics_write_download_failed">Could not write the file in Downloads.</string>
+    <string name="support_diagnostics_download_location">Downloads/NFSU1/%1$s</string>
+    <string name="support_diagnostics_issue_title">[Android] %1$s: %2$s</string>
+    <string name="support_diagnostics_issue_crash">unexpected shutdown</string>
+    <string name="support_diagnostics_last_frame">\nLast frame: %1$s</string>
+    <string name="support_diagnostics_summary">NFSU1 Android Evolved %1$s\nAPK ABI: %2$s\nPhone: %3$s\nAndroid: %4$s (API %5$s)\nSoC: %6$s\nVulkan driver: %7$s\nMods: %8$s\n</string>
+    <string name="support_diagnostics_issue_body">### What happened\n%1$s\n### Steps to reproduce\n\n### Device\n%2$s\n### Full log\nSaved on your phone at **%3$s**. If you can, attach it here: drag it in or select \"Paste, drop, or click to add files\".\n\n### Technical summary\n```\n%4$s%5$s\n--- last game log lines ---\n%6$s\n```\n</string>
+
+    <!-- Graphics cache reset dialogs -->
+    <string name="support_graphics_cache_title">Graphics cache</string>
+    <string name="support_graphics_cache_reset">Reset graphics cache</string>
+    <string name="support_graphics_cache_confirmation">This will end the current game session. Shaders will be recompiled as you play. Saved games and settings will be kept.</string>
+    <string name="support_graphics_cache_reset_action">Reset</string>
+    <string name="support_graphics_cache_process_failed">Could not check the game process.</string>
+    <string name="support_graphics_cache_reset_failed">Could not reset the graphics cache.</string>
+    <string name="support_graphics_cache_ready">Graphics cache reset</string>
+    <string name="support_graphics_cache_ready_message">A new cache will be created the next time you start the game. The old cache is backed up in the app’s private cache.</string>
+
+    <!-- Release update check -->
+    <string name="support_updates_check_failed">Could not check GitHub for updates. Check your connection and try again later.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.nfsu1.androidevolved;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -17,31 +18,43 @@ public final class GpuProbeActivity extends Activity {
     private static native String nativeGpuReport(String hooks, String temp, String directory, String library);
     private boolean finished;
 
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLanguage.wrap(base));
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         TextView status = new TextView(this);
-        status.setText("Comprobando el driver Vulkan…");
+        status.setText(R.string.runtime_probe_checking);
         status.setTextColor(0xFFFFFFFF); status.setTextSize(18);
         status.setGravity(android.view.Gravity.CENTER); status.setBackgroundColor(0xFF0B0F14);
         setContentView(status);
         Handler main = new Handler(Looper.getMainLooper());
-        main.postDelayed(() -> finishReport("{\"probeError\":\"La prueba del driver excedió 20 segundos\",\"driverLoadFailed\":true}"), 20000);
+        main.postDelayed(() -> finishReport("{\"probeError\":\"La prueba del driver excedió 20 segundos\",\"driverLoadFailed\":true}",
+                getString(R.string.runtime_probe_timeout)), 20000);
         String[] loader = GpuDrivers.loaderArguments(this);
         new Thread(() -> {
             String result;
+            String displayError = null;
             try { result = nativeGpuReport(loader[0], loader[1], loader[2], loader[3]); }
             catch (Exception | LinkageError error) {
-                result = "{\"probeError\":\"No se pudo ejecutar la prueba: " + error.getClass().getSimpleName() + "\",\"driverLoadFailed\":true}";
+                String type = error.getClass().getSimpleName();
+                result = "{\"probeError\":\"No se pudo ejecutar la prueba: " + type + "\",\"driverLoadFailed\":true}";
+                displayError = getString(R.string.runtime_probe_failed, type);
             }
             String report = result;
-            main.post(() -> finishReport(report));
+            String message = displayError;
+            main.post(() -> finishReport(report, message));
         }, "VulkanDriverProbe").start();
     }
 
-    private void finishReport(String report) {
+    private void finishReport(String report, String displayError) {
         if (finished) return;
         finished = true;
-        setResult(RESULT_OK, new Intent().putExtra("gpu_report", report));
+        // Keep the report unchanged; the launcher can use a separate localized error for display.
+        Intent data = new Intent().putExtra("gpu_report", report);
+        if (displayError != null) data.putExtra("gpu_probe_display_error", displayError);
+        setResult(RESULT_OK, data);
         finish();
     }
 

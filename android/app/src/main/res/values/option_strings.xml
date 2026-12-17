@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="option_resolution">Internal resolution</string>
+    <string name="option_resolution_native">Native · highest quality</string>
+    <string name="option_resolution_balanced">75% · balanced</string>
+    <string name="option_resolution_performance">50% · best performance</string>
+    <string name="option_resolution_720p">1280×720 · 16:9</string>
+    <string name="option_fps">FPS limit</string>
+    <string name="option_fps_30">30 FPS · battery saver</string>
+    <string name="option_fps_60">60 FPS</string>
+    <string name="option_fps_90">90 FPS</string>
+    <string name="option_fps_120">120 FPS</string>
+    <string name="option_fps_unlimited">Unlimited</string>
+    <string name="option_widescreen">Widescreen</string>
+    <string name="option_widescreen_on">Corrected HUD and camera</string>
+    <string name="option_widescreen_off">Original 4:3 stretched</string>
+    <string name="option_minimap">Minimap</string>
+    <string name="option_minimap_top">Top left</string>
+    <string name="option_minimap_bottom">Bottom left (original)</string>
+    <string name="option_latency">CPU/GPU sync</string>
+    <string name="option_latency_performance">Performance · CPU and GPU in parallel</string>
+    <string name="option_latency_low">Low latency · lower FPS</string>
+    <string name="option_textures">Compressed textures</string>
+    <string name="option_textures_auto">Automatic · GPU when supported</string>
+    <string name="option_textures_cpu">Decode on CPU · compatibility</string>
+    <string name="option_controller">Bluetooth/USB controller</string>
+    <string name="option_controller_keys">Keyboard mode · RT accelerates, LT brakes</string>
+    <string name="option_controller_directinput">DirectInput joystick · in-game bindings</string>
+    <string name="option_mods">Mods (mods folder)</string>
+    <string name="option_mods_on">On · load mods from the mods folder</string>
+    <string name="option_mods_off">Off · original game</string>
+</resources>

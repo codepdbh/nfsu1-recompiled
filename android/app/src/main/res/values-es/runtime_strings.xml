@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="runtime_cancel">Cancelar</string>
+    <string name="runtime_ok">Aceptar</string>
+    <string name="runtime_close">Cerrar</string>
+    <string name="runtime_save">Guardar</string>
+
+    <string name="runtime_tilt_unavailable">Este dispositivo no dispone de acelerómetro</string>
+    <string name="runtime_tilt_enable">Girar inclinando el celular</string>
+    <string name="runtime_tilt_invert">Invertir dirección</string>
+    <string name="runtime_tilt_sensitivity">Sensibilidad: %1$s×</string>
+    <string name="runtime_tilt_help">Sostén el celular en tu posición de juego al aplicar. La inclinación activa izquierda/derecha; los pedales siguen siendo táctiles.</string>
+    <string name="runtime_tilt_title">Conducción por inclinación</string>
+    <string name="runtime_tilt_apply">Aplicar y calibrar</string>
+    <string name="runtime_lan_title">Carrera LAN</string>
+    <string name="runtime_lan_incompatible">Tu server.dll no es la versión con la que se preparó esta app, así que este teléfono no puede crear una carrera LAN. Sí puedes unirte a una que cree otro jugador. Para crearla, copia en la carpeta nfsu1 el server.dll de la misma instalación de PC de donde sacaste el ejecutable del juego.</string>
+    <string name="runtime_text_hint">Nombre, correo o contraseña</string>
+    <string name="runtime_text_replace">Reemplazar el nombre actual</string>
+    <string name="runtime_text_title">Escribir en el juego</string>
+    <string name="runtime_text_submit">Escribir</string>
+    <string name="runtime_text_invalid" formatted="false">Hasta 40 caracteres: letras sin tildes, números y . , - _ @ + ! # $ % &amp; * ( ) = ? / ; :</string>
+    <string name="runtime_check_storage">Comprobando memoria interna/nfsu1…</string>
+    <string name="runtime_storage_permission">Permite acceso a archivos para leer la carpeta nfsu1 de la memoria interna</string>
+
+    <string name="runtime_controls_description">Controles del juego</string>
+    <string name="runtime_controls_reset">RESTABLECER</string>
+    <string name="runtime_controls_save">GUARDAR</string>
+    <string name="runtime_controls_cancel">CANCELAR</string>
+    <string name="runtime_controls_options">OPCIONES</string>
+    <string name="runtime_controls_title">Opciones de controles</string>
+    <string name="runtime_controls_style_option">Estilo: clásico / Xbox / PlayStation</string>
+    <string name="runtime_controls_style_title">Estilo de conducción</string>
+    <string-array name="runtime_controls_styles">
+        <item>Clásico · flechas y pedales</item>
+        <item>Xbox · volante y A / B / X / Y</item>
+        <item>PlayStation · volante y × / ○ / □ / △</item>
+    </string-array>
+    <string name="runtime_layout_save_option">Guardar layout con nombre</string>
+    <string name="runtime_layout_load_option">Cargar layout personalizado</string>
+    <string name="runtime_layout_name">Nombre del layout</string>
+    <string name="runtime_layout_save_race">Guardar diseño de conducción</string>
+    <string name="runtime_layout_save_menu">Guardar diseño de menú</string>
+    <string name="runtime_layout_name_required">Escribe un nombre</string>
+    <string name="runtime_layout_saved">Layout guardado: %1$s</string>
+    <string name="runtime_layout_save_failed">No se pudo guardar el layout</string>
+    <string name="runtime_layout_empty">Todavía no hay layouts guardados para este modo</string>
+    <string name="runtime_layout_load_title">Cargar layout</string>
+    <string name="runtime_layout_load_failed">No se pudo cargar el layout</string>
+
+    <string name="runtime_probe_checking">Comprobando el driver Vulkan…</string>
+    <string name="runtime_probe_timeout">La prueba del driver excedió 20 segundos</string>
+    <string name="runtime_probe_failed">No se pudo ejecutar la prueba: %1$s</string>
+    <string name="runtime_gpu_adreno_turnip">Recomendado para tu Snapdragon: Turnip (Mesa) para Adreno 6xx/7xx si el driver del sistema va lento o con errores gráficos. PanVK no sirve para Adreno.</string>
+    <string name="runtime_gpu_adreno_system">Recomendado: el driver del sistema. Turnip para esta Adreno es experimental.</string>
+    <string name="runtime_gpu_mali_valhall">Recomendado para tu GPU Mali: PanVK (Mesa) si el driver del sistema va lento o con errores gráficos. Turnip no sirve para Mali.</string>
+    <string name="runtime_gpu_mali_older">Recomendado: el driver del sistema. PanVK en Mali-G52/G72/G76 o más antiguas es experimental, y Turnip no sirve para Mali.</string>
+    <string name="runtime_gpu_powervr">Recomendado: el driver del sistema. No hay un driver alternativo estable para PowerVR; Turnip y PanVK no funcionan en esta GPU.</string>
+    <string name="runtime_gpu_xclipse">Recomendado: el driver del sistema. Turnip y PanVK no funcionan en las GPU Xclipse de Samsung.</string>
+    <string name="runtime_gpu_system">Recomendado: el driver del sistema.</string>
+</resources>

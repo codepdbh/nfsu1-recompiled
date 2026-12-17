@@ -85,23 +85,23 @@ final class GpuAdvice {
         return Family.OTHER;
     }
 
-    /** One sentence in Spanish (the launchers translate it): which driver to use on this GPU. */
-    static String advice(Family family) {
+    /** Which driver to use on this GPU, in the caller’s locale. */
+    static String advice(Context context, Family family) {
         switch (family) {
             case ADRENO_TURNIP:
-                return "Recomendado para tu Snapdragon: Turnip (Mesa) para Adreno 6xx/7xx si el driver del sistema va lento o con errores gráficos. PanVK no sirve para Adreno.";
+                return context.getString(R.string.runtime_gpu_adreno_turnip);
             case ADRENO_SYSTEM:
-                return "Recomendado: el driver del sistema. Turnip para esta Adreno es experimental.";
+                return context.getString(R.string.runtime_gpu_adreno_system);
             case MALI_VALHALL:
-                return "Recomendado para tu GPU Mali: PanVK (Mesa) si el driver del sistema va lento o con errores gráficos. Turnip no sirve para Mali.";
+                return context.getString(R.string.runtime_gpu_mali_valhall);
             case MALI_OLDER:
-                return "Recomendado: el driver del sistema. PanVK en Mali-G52/G72/G76 o más antiguas es experimental, y Turnip no sirve para Mali.";
+                return context.getString(R.string.runtime_gpu_mali_older);
             case POWERVR:
-                return "Recomendado: el driver del sistema. No hay un driver alternativo estable para PowerVR; Turnip y PanVK no funcionan en esta GPU.";
+                return context.getString(R.string.runtime_gpu_powervr);
             case XCLIPSE:
-                return "Recomendado: el driver del sistema. Turnip y PanVK no funcionan en las GPU Xclipse de Samsung.";
+                return context.getString(R.string.runtime_gpu_xclipse);
             default:
-                return "Recomendado: el driver del sistema.";
+                return context.getString(R.string.runtime_gpu_system);
         }
     }
 

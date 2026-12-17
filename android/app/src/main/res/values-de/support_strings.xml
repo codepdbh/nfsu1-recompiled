@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mods folder and diagnostic mod summary -->
+    <string name="support_mods_none">keine</string>
+    <string name="support_mods_disabled">deaktiviert; %1$s</string>
+    <string name="support_mods_unsupported">%1$s; nicht unterstützt: %2$s</string>
+    <string name="support_mods_readme">"Mod-Ordner für NFS Underground Android Evolved\n\nLege jeden Mod hier in einem eigenen Ordner ab. Verwende dieselbe Struktur wie im Spielordner:\n  mods/MeinMod/CARS/...\n  mods/MeinMod/GLOBAL/...\nDas Spiel liest die Mod-Dateien statt der Originale. Der Spielordner bleibt unverändert.\nLösche den Ordner eines Mods, um ihn zu entfernen. Alle Mods kannst du in den Launcher-Optionen deaktivieren.\n\n- Ändern zwei Mods dieselbe Datei, gewinnt der alphabetisch letzte (verwende 01_, 02_ usw.).\n- Mods mit einem zusätzlichen Unterordner funktionieren ebenfalls (MeinMod/Need for Speed/CARS/...).\n- Nur Daten-Mods funktionieren: Autos, Texturen, Vinyls, Strecken und Sprachen (.bin, .bun, .lzc usw.).\n  Mods mit .asi, .dll oder einer geänderten .exe funktionieren nicht: Das Spiel ist eine Übersetzung der ursprünglichen speed.exe.\n- Stürzt das Spiel mit einem Mod ab, deaktiviere die Mods und versuche es erneut, bevor du den Absturz meldest.\n"</string>
+
+    <!-- GPU driver import and removal errors -->
+    <string name="support_driver_create_directory_failed">Der Treiberordner konnte nicht erstellt werden.</string>
+    <string name="support_driver_open_zip_failed">Die ZIP-Datei konnte nicht geöffnet werden.</string>
+    <string name="support_driver_missing_metadata">In der Treiber-ZIP fehlt meta.json.</string>
+    <string name="support_driver_invalid_library_name">libraryName ist ungültig.</string>
+    <string name="support_driver_android_too_old">Dieser Treiber benötigt eine neuere Android-Version.</string>
+    <string name="support_driver_invalid_name">Ungültiger Treibername.</string>
+    <string name="support_driver_install_failed">Der Treiber konnte nicht installiert werden.</string>
+    <string name="support_driver_install_package_failed">Das Paket konnte nicht installiert werden.</string>
+    <string name="support_driver_duplicate_metadata">Das Paket enthält mehrere meta.json-Dateien und ist daher nicht eindeutig.</string>
+    <string name="support_driver_protect_library_failed">Die Treiberbibliothek konnte nicht schreibgeschützt werden.</string>
+    <string name="support_driver_invalid_path">Ungültiger Treiberpfad.</string>
+    <string name="support_driver_zip_too_many_entries">Die ZIP-Datei enthält zu viele Einträge.</string>
+    <string name="support_driver_zip_invalid_paths">Die ZIP-Datei enthält ungültige oder doppelte Pfade.</string>
+    <string name="support_driver_zip_create_directory_failed">Ein Ordner für den ZIP-Inhalt konnte nicht erstellt werden.</string>
+    <string name="support_driver_zip_too_large">Das Treiberpaket ist zu groß.</string>
+    <string name="support_driver_zip_invalid_library">Der Treiber muss eine Android-ARM64-Bibliothek (.so) sein, keine PC- oder 32-Bit-Bibliothek.</string>
+    <string name="support_driver_zip_unexpected_link">Unerwarteter symbolischer Link im Treiberpaket.</string>
+    <string name="support_driver_delete_failed">%1$s konnte nicht gelöscht werden</string>
+
+    <!-- Crash dialogs and GitHub issue draft -->
+    <string name="support_diagnostics_anr">Das Spiel reagiert nicht mehr</string>
+    <string name="support_diagnostics_crash">Das Spiel wurde unerwartet beendet</string>
+    <string name="support_diagnostics_system_driver">System</string>
+    <string name="support_diagnostics_create_report_failed">Der Bericht konnte nicht erstellt werden.</string>
+    <string name="support_diagnostics_create_download_failed">Die Datei konnte nicht in Downloads erstellt werden.</string>
+    <string name="support_diagnostics_write_download_failed">Die Datei konnte nicht in Downloads gespeichert werden.</string>
+    <string name="support_diagnostics_download_location">Downloads/NFSU1/%1$s</string>
+    <string name="support_diagnostics_issue_title">[Android] %1$s: %2$s</string>
+    <string name="support_diagnostics_issue_crash">unerwarteter Absturz</string>
+    <string name="support_diagnostics_last_frame">\nLetztes Bild: %1$s</string>
+    <string name="support_diagnostics_summary">NFSU1 Android Evolved %1$s\nAPK ABI: %2$s\nTelefon: %3$s\nAndroid: %4$s (API %5$s)\nSoC: %6$s\nVulkan-Treiber: %7$s\nMods: %8$s\n</string>
+    <string name="support_diagnostics_issue_body">### Was ist passiert?\n%1$s\n### Schritte zum Reproduzieren\n\n### Gerät\n%2$s\n### Vollständiges Protokoll\nAuf deinem Telefon unter **%3$s** gespeichert. Hänge die Datei nach Möglichkeit hier an: Ziehe sie in das Feld oder wähle \"Paste, drop, or click to add files\".\n\n### Technische Zusammenfassung\n```\n%4$s%5$s\n--- letzte Zeilen des Spielprotokolls ---\n%6$s\n```\n</string>
+
+    <!-- Graphics cache reset dialogs -->
+    <string name="support_graphics_cache_title">Grafik-Cache</string>
+    <string name="support_graphics_cache_reset">Grafik-Cache zurücksetzen</string>
+    <string name="support_graphics_cache_confirmation">Die aktuelle Spielsitzung wird beendet. Die Shader werden beim Spielen neu kompiliert. Spielstände und Einstellungen bleiben erhalten.</string>
+    <string name="support_graphics_cache_reset_action">Zurücksetzen</string>
+    <string name="support_graphics_cache_process_failed">Der Spielprozess konnte nicht überprüft werden.</string>
+    <string name="support_graphics_cache_reset_failed">Der Grafik-Cache konnte nicht zurückgesetzt werden.</string>
+    <string name="support_graphics_cache_ready">Grafik-Cache zurückgesetzt</string>
+    <string name="support_graphics_cache_ready_message">Beim nächsten Spielstart wird ein neuer Cache erstellt. Der alte Cache wurde im privaten Cache der App gesichert.</string>
+
+    <!-- Release update check -->
+    <string name="support_updates_check_failed">Auf GitHub konnte nicht nach Updates gesucht werden. Prüfe deine Verbindung und versuche es später erneut.</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="runtime_cancel">Abbrechen</string>
+    <string name="runtime_ok">OK</string>
+    <string name="runtime_close">Schließen</string>
+    <string name="runtime_save">Speichern</string>
+
+    <string name="runtime_tilt_unavailable">Dieses Gerät hat keinen Beschleunigungssensor</string>
+    <string name="runtime_tilt_enable">Durch Neigen des Smartphones lenken</string>
+    <string name="runtime_tilt_invert">Lenkrichtung umkehren</string>
+    <string name="runtime_tilt_sensitivity">Empfindlichkeit: %1$s×</string>
+    <string name="runtime_tilt_help">Halte dein Smartphone beim Anwenden so, wie du es beim Spielen hältst. Neige es zum Lenken nach links oder rechts. Die Pedale werden weiterhin per Berührung bedient.</string>
+    <string name="runtime_tilt_title">Neigungssteuerung</string>
+    <string name="runtime_tilt_apply">Anwenden und kalibrieren</string>
+    <string name="runtime_lan_title">LAN-Rennen</string>
+    <string name="runtime_lan_incompatible">Deine server.dll entspricht nicht der Version, für die diese App erstellt wurde. Auf diesem Gerät kannst du deshalb kein LAN-Rennen erstellen, aber weiterhin dem Rennen eines anderen Spielers beitreten. Um selbst ein Rennen zu erstellen, kopiere die server.dll aus derselben PC-Installation wie die ausführbare Spieldatei in den Ordner nfsu1.</string>
+    <string name="runtime_text_hint">Name, E-Mail-Adresse oder Passwort</string>
+    <string name="runtime_text_replace">Aktuellen Namen ersetzen</string>
+    <string name="runtime_text_title">Text im Spiel eingeben</string>
+    <string name="runtime_text_submit">Eingeben</string>
+    <string name="runtime_text_invalid" formatted="false">Bis zu 40 Zeichen: Buchstaben A–Z und a–z, Ziffern und . , - _ @ + ! # $ % &amp; * ( ) = ? / ; :</string>
+    <string name="runtime_check_storage">Ordner nfsu1 im internen Speicher wird geprüft…</string>
+    <string name="runtime_storage_permission">Erlaube den Dateizugriff, um den Ordner nfsu1 im internen Speicher zu lesen</string>
+
+    <string name="runtime_controls_description">Spielsteuerung</string>
+    <string name="runtime_controls_reset">ZURÜCKSETZEN</string>
+    <string name="runtime_controls_save">SPEICHERN</string>
+    <string name="runtime_controls_cancel">ABBRECHEN</string>
+    <string name="runtime_controls_options">OPTIONEN</string>
+    <string name="runtime_controls_title">Steuerungsoptionen</string>
+    <string name="runtime_controls_style_option">Stil: Klassisch / Xbox / PlayStation</string>
+    <string name="runtime_controls_style_title">Stil der Fahrsteuerung</string>
+    <string-array name="runtime_controls_styles">
+        <item>Klassisch · Pfeiltasten und Pedale</item>
+        <item>Xbox · Lenkrad und A / B / X / Y</item>
+        <item>PlayStation · Lenkrad und × / ○ / □ / △</item>
+    </string-array>
+    <string name="runtime_layout_save_option">Layout unter einem Namen speichern</string>
+    <string name="runtime_layout_load_option">Eigenes Layout laden</string>
+    <string name="runtime_layout_name">Name des Layouts</string>
+    <string name="runtime_layout_save_race">Fahr-Layout speichern</string>
+    <string name="runtime_layout_save_menu">Menü-Layout speichern</string>
+    <string name="runtime_layout_name_required">Gib einen Namen ein</string>
+    <string name="runtime_layout_saved">Layout gespeichert: %1$s</string>
+    <string name="runtime_layout_save_failed">Das Layout konnte nicht gespeichert werden</string>
+    <string name="runtime_layout_empty">Für diesen Modus sind noch keine Layouts gespeichert</string>
+    <string name="runtime_layout_load_title">Layout laden</string>
+    <string name="runtime_layout_load_failed">Das Layout konnte nicht geladen werden</string>
+
+    <string name="runtime_probe_checking">Vulkan-Treiber wird geprüft…</string>
+    <string name="runtime_probe_timeout">Der Treibertest hat länger als 20 Sekunden gedauert</string>
+    <string name="runtime_probe_failed">Der Test konnte nicht ausgeführt werden: %1$s</string>
+    <string name="runtime_gpu_adreno_turnip">Empfehlung für deinen Snapdragon: Turnip (Mesa) für Adreno 6xx/7xx, wenn der Systemtreiber langsam ist oder Grafikfehler verursacht. PanVK funktioniert nicht mit Adreno.</string>
+    <string name="runtime_gpu_adreno_system">Empfehlung: der Systemtreiber. Turnip ist auf dieser Adreno-GPU experimentell.</string>
+    <string name="runtime_gpu_mali_valhall">Empfehlung für deine Mali-GPU: PanVK (Mesa), wenn der Systemtreiber langsam ist oder Grafikfehler verursacht. Turnip funktioniert nicht mit Mali.</string>
+    <string name="runtime_gpu_mali_older">Empfehlung: der Systemtreiber. PanVK ist auf Mali-G52/G72/G76 und älteren GPUs experimentell. Turnip funktioniert nicht mit Mali.</string>
+    <string name="runtime_gpu_powervr">Empfehlung: der Systemtreiber. Für PowerVR gibt es keinen stabilen alternativen Treiber. Turnip und PanVK funktionieren nicht auf dieser GPU.</string>
+    <string name="runtime_gpu_xclipse">Empfehlung: der Systemtreiber. Turnip und PanVK funktionieren nicht auf Xclipse-GPUs von Samsung.</string>
+    <string name="runtime_gpu_system">Empfehlung: der Systemtreiber.</string>
+</resources>

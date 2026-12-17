@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mods folder and diagnostic mod summary -->
+    <string name="support_mods_none">ninguno</string>
+    <string name="support_mods_disabled">desactivados; %1$s</string>
+    <string name="support_mods_unsupported">%1$s; no compatibles: %2$s</string>
+    <string name="support_mods_readme">"Carpeta de mods de NFS Underground Android Evolved\n\nPon cada mod en su propia carpeta dentro de esta, con la misma estructura que la carpeta del juego:\n  mods/MiMod/CARS/...\n  mods/MiMod/GLOBAL/...\nEl juego lee los archivos del mod en lugar de los originales. La carpeta del juego no se modifica:\npara quitar un mod, borra su carpeta, o desactiva los mods en las opciones del launcher.\n\n- Si dos mods cambian el mismo archivo, gana el que va último por orden alfabético (usa 01_, 02_...).\n- Si el mod viene dentro de otra carpeta (MiMod/Need for Speed/CARS/...), también funciona.\n- Solo funcionan mods de archivos de datos: coches, texturas, vinilos, pistas, idiomas (.bin, .bun, .lzc...).\n  Los mods con .asi, .dll o un .exe modificado no funcionan: el juego es una traducción del speed.exe original.\n- Si el juego se cierra con un mod, desactiva los mods y prueba de nuevo antes de reportarlo.\n"</string>
+
+    <!-- GPU driver import and removal errors -->
+    <string name="support_driver_create_directory_failed">No se pudo crear la carpeta del driver.</string>
+    <string name="support_driver_open_zip_failed">No se pudo abrir el ZIP.</string>
+    <string name="support_driver_missing_metadata">Falta meta.json en el ZIP del driver.</string>
+    <string name="support_driver_invalid_library_name">libraryName no es válido.</string>
+    <string name="support_driver_android_too_old">Este driver necesita una versión más reciente de Android.</string>
+    <string name="support_driver_invalid_name">Nombre de driver no válido.</string>
+    <string name="support_driver_install_failed">No se pudo instalar el driver.</string>
+    <string name="support_driver_install_package_failed">No se pudo instalar el paquete.</string>
+    <string name="support_driver_duplicate_metadata">Hay varios meta.json; el paquete es ambiguo.</string>
+    <string name="support_driver_protect_library_failed">No se pudo proteger la biblioteca del driver contra escritura.</string>
+    <string name="support_driver_invalid_path">Ruta de driver no válida.</string>
+    <string name="support_driver_zip_too_many_entries">El ZIP contiene demasiadas entradas.</string>
+    <string name="support_driver_zip_invalid_paths">El ZIP contiene rutas no válidas o repetidas.</string>
+    <string name="support_driver_zip_create_directory_failed">No se pudo crear una carpeta para el contenido del ZIP.</string>
+    <string name="support_driver_zip_too_large">El paquete de driver es demasiado grande.</string>
+    <string name="support_driver_zip_invalid_library">El driver debe ser una biblioteca Android ARM64 (.so), no de PC ni de 32 bits.</string>
+    <string name="support_driver_zip_unexpected_link">Enlace simbólico inesperado en el paquete del driver.</string>
+    <string name="support_driver_delete_failed">No se pudo eliminar %1$s</string>
+
+    <!-- Crash dialogs and GitHub issue draft -->
+    <string name="support_diagnostics_anr">El juego dejó de responder</string>
+    <string name="support_diagnostics_crash">El juego se cerró inesperadamente</string>
+    <string name="support_diagnostics_system_driver">Sistema</string>
+    <string name="support_diagnostics_create_report_failed">No se pudo crear el informe.</string>
+    <string name="support_diagnostics_create_download_failed">No se pudo crear el archivo en Descargas.</string>
+    <string name="support_diagnostics_write_download_failed">No se pudo escribir el archivo en Descargas.</string>
+    <string name="support_diagnostics_download_location">Descargas/NFSU1/%1$s</string>
+    <string name="support_diagnostics_issue_title">[Android] %1$s: %2$s</string>
+    <string name="support_diagnostics_issue_crash">cierre inesperado</string>
+    <string name="support_diagnostics_last_frame">\nÚltimo fotograma: %1$s</string>
+    <string name="support_diagnostics_summary">NFSU1 Android Evolved %1$s\nAPK ABI: %2$s\nTeléfono: %3$s\nAndroid: %4$s (API %5$s)\nSoC: %6$s\nDriver Vulkan: %7$s\nMods: %8$s\n</string>
+    <string name="support_diagnostics_issue_body">### Qué ocurrió\n%1$s\n### Pasos para reproducirlo\n\n### Dispositivo\n%2$s\n### Registro completo\nGuardado en el móvil en **%3$s**. Si puedes, adjúntalo aquí: arrástralo o toca \"Paste, drop, or click to add files\".\n\n### Resumen técnico\n```\n%4$s%5$s\n--- últimas líneas del juego ---\n%6$s\n```\n</string>
+
+    <!-- Graphics cache reset dialogs -->
+    <string name="support_graphics_cache_title">Caché gráfica</string>
+    <string name="support_graphics_cache_reset">Reiniciar caché gráfica</string>
+    <string name="support_graphics_cache_confirmation">Se cerrará la sesión actual del juego. Los shaders se volverán a compilar al jugar; las partidas y los ajustes se conservan.</string>
+    <string name="support_graphics_cache_reset_action">Reiniciar</string>
+    <string name="support_graphics_cache_process_failed">No se pudo comprobar el proceso del juego.</string>
+    <string name="support_graphics_cache_reset_failed">No se pudo reiniciar la caché gráfica.</string>
+    <string name="support_graphics_cache_ready">Caché gráfica preparada</string>
+    <string name="support_graphics_cache_ready_message">El próximo arranque generará una caché nueva. La anterior queda respaldada en la caché privada de la app.</string>
+
+    <!-- Release update check -->
+    <string name="support_updates_check_failed">No se pudo consultar GitHub. Comprueba tu conexión e inténtalo después.</string>
+</resources>
