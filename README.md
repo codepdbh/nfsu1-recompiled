@@ -3,12 +3,12 @@
 
 ### Android downloads / Descargas Android
 
-[Underground 1 v0.2.5](https://github.com/codepdbh/nfsu1-recompiled/releases/tag/v0.2.5)
+[Underground 1: latest version](https://github.com/codepdbh/nfsu1-recompiled/releases/latest)
 
 | APK | Architecture |
 |---|---|
-| [ARM64 / 64 bits](https://github.com/codepdbh/nfsu1-recompiled/releases/download/v0.2.5/NFSU1-AndroidEvolved-v0.2.5-arm64.apk) | arm64-v8a, recommended |
-| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsu1-recompiled/releases/download/v0.2.5/NFSU1-AndroidEvolved-v0.2.5-armeabi-v7a.apk) | armeabi-v7a; requires Android with 32-bit app support |
+| [ARM64 / 64 bits](https://github.com/codepdbh/nfsu1-recompiled/releases/latest) | arm64-v8a, recommended |
+| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsu1-recompiled/releases/latest) | armeabi-v7a; requires Android with 32-bit app support |
 
 Android 10+ and Vulkan 1.1+. Both APKs use the same package and signing key;
 install the architecture supported by your device. Original game data is required.
@@ -58,6 +58,19 @@ work/       (local only) analysis copy of Speed.exe, catalog, seeds
 src/recomp/gen/  (local only) generated C
 src/recomp/gen_abk/  (local only) generated C of the sound-bank routines
 ```
+
+### Installing mods
+
+1. **Open the launcher once.** It creates the `nfsu1/mods` folder in internal storage, with a `LEEME.txt` (read me).
+2. **Extract the mod** (`.zip`, `.rar` or `.7z`). The game does not read compressed files.
+3. **Copy the mod's folder into `nfsu1/mods`.** Inside, it needs the same folders as the game, for example `nfsu1/mods/MyMod/CARS/...` or `nfsu1/mods/MyMod/GLOBAL/...`.
+4. **Open the launcher.** The main screen lists the mods that will load. Start the game.
+
+- **To remove a mod**, delete its folder. To play without any, turn them off in the launcher options. The original game files are not changed.
+- **If the mod has an installer or is installed with a PC tool**, install it first on a copy of the game on your PC. Then copy the files it changed into `nfsu1/mods/MyMod`, in the same folders.
+- **If two mods have the same file**, only one is used: the last in alphabetical order. Start the names with `01_`, `02_`... to choose. Their changes are not merged.
+- **Data mods work**: cars, textures, vinyls, tracks, languages. Mods that need an `.asi`, a `.dll` or a modified `Speed.exe`, such as Unlimiter or ASI Loader plugins, **do not work**.
+- **If the game crashes with a mod**, turn mods off and try again before reporting it.
 
 ### Building (Windows)
 
@@ -115,6 +128,19 @@ El ejecutable x86 se traduce función a función a C con una versión parcheada 
 | Primer fotograma, menús, carreras | 🔧 llega a los menús; carreras aún sin probar |
 | APK de Android | 🔧 la versión arm64 se instala y llega a los menús |
 | Widescreen | ⏳ |
+
+### Cómo instalar mods
+
+1. **Abre el launcher una vez.** Crea la carpeta `nfsu1/mods` en la memoria interna, con un `LEEME.txt`.
+2. **Descomprime el mod** (`.zip`, `.rar` o `.7z`). El juego no lee archivos comprimidos.
+3. **Copia la carpeta del mod dentro de `nfsu1/mods`.** Dentro debe tener las mismas carpetas que el juego, por ejemplo `nfsu1/mods/MiMod/CARS/...` o `nfsu1/mods/MiMod/GLOBAL/...`.
+4. **Abre el launcher.** La pantalla principal muestra los mods que se van a cargar. Pulsa jugar.
+
+- **Para quitar un mod**, borra su carpeta. Para jugar sin ninguno, desactívalos en **Opciones → Mods**. Los archivos originales del juego no se modifican.
+- **Si el mod trae un instalador o se instala con un programa de PC**, instálalo primero en una copia del juego en tu PC. Después copia los archivos que haya cambiado a `nfsu1/mods/MiMod`, en sus mismas carpetas.
+- **Si dos mods traen el mismo archivo**, solo se usa uno: el último por orden alfabético. Pon `01_`, `02_`... delante del nombre para elegir. Los cambios de los dos no se mezclan.
+- **Funcionan los mods de datos**: coches, texturas, vinilos, pistas, idiomas. **No funcionan** los que necesitan `.asi`, `.dll` o un `Speed.exe` modificado, como Unlimiter o los plugins de ASI Loader.
+- **Si el juego se cierra con un mod**, desactiva los mods y prueba otra vez antes de reportarlo.
 
 ### Compilar (Windows)
 
